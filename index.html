@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feel good</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+  :root {
+    --turquoise: #3BBFBF;
+    --turquoise-dark: #2E9E9E;
+    --pink: #F48FB1;
+    --pink-dark: #E8689A;
+    --bg: #FBFDFD;
+    --card-bg: #FFFFFF;
+    --text: #2E3A3A;
+    --text-light: #6B7A7A;
+    --radius: 20px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #E8FBFB 0%, #FDF0F5 100%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .app {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  .screen.hidden {
+    display: none;
+  }
+
+  h1.app-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--turquoise-dark);
+    margin: 10px 0 24px;
+  }
+
+  h2.section-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--pink-dark);
+    margin: 4px 0 16px;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--card-bg);
+    border: 2px solid var(--turquoise);
+    color: var(--turquoise-dark);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(59,191,191,0.15);
+  }
+
+  .back-btn:active {
+    transform: scale(0.97);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 480px) {
+    .menu-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .menu-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    box-shadow: 0 6px 18px rgba(59,191,191,0.18);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    border: none;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    transition: transform 0.12s ease;
+  }
+
+  .menu-card:active {
+    transform: scale(0.97);
+  }
+
+  .menu-card .icon {
+    font-size: 2.2rem;
+    flex-shrink: 0;
+  }
+
+  .menu-card .title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .menu-card .subtitle {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: 0 4px 14px rgba(59,191,191,0.14);
+    margin-bottom: 14px;
+  }
+
+  label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--turquoise-dark);
+    font-size: 0.95rem;
+  }
+
+  textarea, input[type="text"] {
+    width: 100%;
+    font-family: inherit;
+    font-size: 1rem;
+    border: 2px solid #D9F0F0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    resize: vertical;
+    margin-bottom: 14px;
+    background: #FBFEFE;
+    color: var(--text);
+  }
+
+  textarea:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--turquoise);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--turquoise), var(--pink));
+    color: #fff;
+    border: none;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 14px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0 6px 16px rgba(244,143,177,0.35);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  @media (min-width: 400px) {
+    .mood-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .mood-btn {
+    background: #F3FBFB;
+    border: 2px solid #D9F0F0;
+    border-radius: 16px;
+    padding: 14px 8px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .mood-btn .emoji {
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .mood-btn.selected {
+    background: linear-gradient(135deg, var(--turquoise), var(--pink));
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .history-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--turquoise-dark);
+    margin: 22px 0 10px;
+  }
+
+  .entry-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 3px 10px rgba(59,191,191,0.12);
+    margin-bottom: 10px;
+    border-left: 5px solid var(--pink);
+  }
+
+  .entry-date {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .entry-mood {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .entry-text {
+    font-size: 0.95rem;
+    white-space: pre-wrap;
+  }
+
+  .empty-hint {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .today-date {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--pink-dark);
+    margin-bottom: 18px;
+    text-transform: capitalize;
+  }
+
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 6px;
+    border-bottom: 1px solid #EAF6F6;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .checklist-item:last-child {
+    border-bottom: none;
+  }
+
+  .checklist-item input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    accent-color: var(--turquoise);
+    flex-shrink: 0;
+  }
+
+  .history-day {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 6px;
+    border-bottom: 1px solid #EAF6F6;
+    font-size: 0.9rem;
+  }
+
+  .history-day:last-child {
+    border-bottom: none;
+  }
+
+  .history-day .day-score {
+    font-weight: 800;
+    color: var(--turquoise-dark);
+  }
+
+  .link-btn {
+    background: none;
+    border: none;
+    color: var(--pink-dark);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 10px 0;
+    text-align: center;
+    width: 100%;
+  }
+
+  .qa-block {
+    margin-bottom: 10px;
+  }
+
+  .qa-question {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--turquoise-dark);
+    margin-bottom: 2px;
+  }
+
+  .qa-answer {
+    font-size: 0.95rem;
+    white-space: pre-wrap;
+  }
+
+  .yoga-card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 4px 14px rgba(59,191,191,0.14);
+    margin-bottom: 12px;
+    cursor: pointer;
+  }
+
+  .yoga-card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .yoga-card-head .emoji {
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .yoga-card-head .name {
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+
+  .yoga-card-head .tagline {
+    font-size: 0.85rem;
+    color: var(--text-light);
+  }
+
+  .yoga-detail {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #D9F0F0;
+    font-size: 0.95rem;
+  }
+
+  .yoga-detail.hidden {
+    display: none;
+  }
+
+  .yoga-duration {
+    display: inline-block;
+    margin-top: 8px;
+    background: #FDEAF0;
+    color: var(--pink-dark);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HOME SCREEN -->
+  <div class="screen" id="screen-home">
+    <h1 class="app-title">Feel good 💛</h1>
+    <div class="menu-grid">
+      <button class="menu-card" data-target="screen-mood">
+        <span class="icon">🌈</span>
+        <span>
+          <span class="title">Algemene mood</span><br>
+          <span class="subtitle">Hoe voel je je vandaag?</span>
+        </span>
+      </button>
+      <button class="menu-card" data-target="screen-checklist">
+        <span class="icon">✅</span>
+        <span>
+          <span class="title">Checklistje van de dag</span><br>
+          <span class="subtitle">Jouw dagelijkse zelfzorg</span>
+        </span>
+      </button>
+      <button class="menu-card" data-target="screen-gratitude">
+        <span class="icon">📔</span>
+        <span>
+          <span class="title">Dankbaarheidsdagboekje</span><br>
+          <span class="subtitle">Waar ben je dankbaar voor?</span>
+        </span>
+      </button>
+      <button class="menu-card" data-target="screen-choices">
+        <span class="icon">🧭</span>
+        <span>
+          <span class="title">Bewust keuzes maken</span><br>
+          <span class="subtitle">Even stilstaan bij een keuze</span>
+        </span>
+      </button>
+      <button class="menu-card" data-target="screen-yoga">
+        <span class="icon">🧘</span>
+        <span>
+          <span class="title">Yogaoefeningen</span><br>
+          <span class="subtitle">Beweeg en adem rustig</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SECTION 1: MOOD -->
+  <div class="screen hidden" id="screen-mood">
+    <button class="back-btn" data-back="true">← Terug</button>
+    <h2 class="section-title">Algemene mood</h2>
+    <div class="card">
+      <label>Hoe voel je je nu?</label>
+      <div class="mood-grid" id="mood-grid"></div>
+      <label for="mood-note">Wil je er iets bij schrijven? (optioneel)</label>
+      <textarea id="mood-note" rows="3" placeholder="Schrijf hier je gedachten..."></textarea>
+      <button class="btn-primary" id="mood-save-btn">Opslaan</button>
+    </div>
+    <div class="history-title">Jouw geschiedenis</div>
+    <div id="mood-history"></div>
+  </div>
+
+  <!-- SECTION 2: CHECKLIST -->
+  <div class="screen hidden" id="screen-checklist">
+    <button class="back-btn" data-back="true">← Terug</button>
+    <h2 class="section-title">Checklistje van de dag</h2>
+    <div class="today-date" id="checklist-today-date"></div>
+    <div class="card" id="checklist-items"></div>
+    <div class="history-title">Vorige dagen</div>
+    <div class="card" id="checklist-history"></div>
+    <button class="link-btn hidden" id="checklist-more-btn">toon meer</button>
+  </div>
+
+  <!-- SECTION 3: GRATITUDE -->
+  <div class="screen hidden" id="screen-gratitude">
+    <button class="back-btn" data-back="true">← Terug</button>
+    <h2 class="section-title">Dankbaarheidsdagboekje</h2>
+    <div class="card">
+      <label for="gratitude-text">Waar ben je vandaag dankbaar voor?</label>
+      <textarea id="gratitude-text" rows="4" placeholder="Ik ben dankbaar voor..."></textarea>
+      <button class="btn-primary" id="gratitude-save-btn">Opslaan</button>
+    </div>
+    <div class="history-title">Eerdere momenten</div>
+    <div id="gratitude-history"></div>
+  </div>
+
+  <!-- SECTION 4: MINDFUL CHOICES -->
+  <div class="screen hidden" id="screen-choices">
+    <button class="back-btn" data-back="true">← Terug</button>
+    <h2 class="section-title">Bewust keuzes maken</h2>
+    <div class="card">
+      <label for="choice-q1">Welke keuze overweeg ik?</label>
+      <textarea id="choice-q1" rows="2"></textarea>
+      <label for="choice-q2">Wat voelt goed aan deze keuze?</label>
+      <textarea id="choice-q2" rows="2"></textarea>
+      <label for="choice-q3">Wat zijn mijn twijfels?</label>
+      <textarea id="choice-q3" rows="2"></textarea>
+      <label for="choice-q4">Wat heeft mijn hart nodig?</label>
+      <textarea id="choice-q4" rows="2"></textarea>
+      <button class="btn-primary" id="choice-save-btn">Opslaan</button>
+    </div>
+    <div class="history-title">Eerdere reflecties</div>
+    <div id="choices-history"></div>
+  </div>
+
+  <!-- SECTION 5: YOGA -->
+  <div class="screen hidden" id="screen-yoga">
+    <button class="back-btn" data-back="true">← Terug</button>
+    <h2 class="section-title">Yogaoefeningen</h2>
+    <div id="yoga-list"></div>
+  </div>
+
+</div>
+
+<script>
+  // ---------- Navigatie ----------
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(function (el) {
+      el.classList.add('hidden');
+    });
+    var target = document.getElementById(id);
+    if (target) {
+      target.classList.remove('hidden');
+    }
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('.menu-card').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.getAttribute('data-target');
+      showScreen(target);
+      if (target === 'screen-checklist') {
+        initChecklist();
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-back]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      showScreen('screen-home');
+    });
+  });
+
+  // ---------- Hulpfuncties ----------
+  var DAGEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+
+  function formatDutchDateFull(date) {
+    return DAGEN[date.getDay()] + ' ' + date.getDate() + ' ' + MAANDEN[date.getMonth()] + ' ' + date.getFullYear();
+  }
+
+  function formatDutchDateTime(date) {
+    var h = String(date.getHours()).padStart(2, '0');
+    var m = String(date.getMinutes()).padStart(2, '0');
+    return formatDutchDateFull(date) + ' om ' + h + ':' + m;
+  }
+
+  function todayISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function loadJSON(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      var parsed = JSON.parse(raw);
+      return parsed === null || parsed === undefined ? fallback : parsed;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function saveJSON(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) {
+      // localStorage kan vol of niet beschikbaar zijn; app blijft werken zonder opslag
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  // ---------- Sectie 1: Algemene mood ----------
+  var MOODS = [
+    { emoji: '😊', label: 'Blij' },
+    { emoji: '😌', label: 'Rustig' },
+    { emoji: '😔', label: 'Verdrietig' },
+    { emoji: '😤', label: 'Gefrustreerd' },
+    { emoji: '😴', label: 'Moe' },
+    { emoji: '🥰', label: 'Dankbaar' }
+  ];
+  var selectedMoodIndex = null;
+
+  function renderMoodGrid() {
+    var grid = document.getElementById('mood-grid');
+    grid.innerHTML = '';
+    MOODS.forEach(function (mood, index) {
+      var btn = document.createElement('button');
+      btn.className = 'mood-btn' + (selectedMoodIndex === index ? ' selected' : '');
+      btn.innerHTML = '<span class="emoji">' + mood.emoji + '</span>' + escapeHtml(mood.label);
+      btn.addEventListener('click', function () {
+        selectedMoodIndex = index;
+        renderMoodGrid();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderMoodHistory() {
+    var entries = loadJSON('feelgood_mood', []);
+    var container = document.getElementById('mood-history');
+    container.innerHTML = '';
+    if (!entries.length) {
+      container.innerHTML = '<div class="empty-hint">Nog geen momenten opgeslagen.</div>';
+      return;
+    }
+    entries.slice().reverse().forEach(function (entry) {
+      var card = document.createElement('div');
+      card.className = 'entry-card';
+      card.innerHTML =
+        '<div class="entry-date">' + escapeHtml(entry.displayDate) + '</div>' +
+        '<div class="entry-mood">' + escapeHtml(entry.emoji) + ' ' + escapeHtml(entry.label) + '</div>' +
+        (entry.note ? '<div class="entry-text">' + escapeHtml(entry.note) + '</div>' : '');
+      container.appendChild(card);
+    });
+  }
+
+  document.getElementById('mood-save-btn').addEventListener('click', function () {
+    if (selectedMoodIndex === null) {
+      alert('Kies eerst een gevoel.');
+      return;
+    }
+    var mood = MOODS[selectedMoodIndex];
+    var note = document.getElementById('mood-note').value.trim();
+    var now = new Date();
+    var entries = loadJSON('feelgood_mood', []);
+    entries.push({
+      emoji: mood.emoji,
+      label: mood.label,
+      note: note,
+      iso: now.toISOString(),
+      displayDate: formatDutchDateTime(now)
+    });
+    saveJSON('feelgood_mood', entries);
+    selectedMoodIndex = null;
+    document.getElementById('mood-note').value = '';
+    renderMoodGrid();
+    renderMoodHistory();
+  });
+
+  renderMoodGrid();
+  renderMoodHistory();
+
+  // ---------- Sectie 2: Checklistje van de dag ----------
+  var CHECKLIST_LABELS = [
+    'Ademhalingsoefeningen gedaan',
+    'Yoga/beweegsessie gedaan',
+    'Mindful handelen gedaan',
+    'Voldoende water gedronken',
+    'Even naar buiten geweest',
+    'Iets liefs voor mezelf gedaan'
+  ];
+  var checklistHistoryExpanded = false;
+
+  function emptyChecklistItems() {
+    var obj = {};
+    CHECKLIST_LABELS.forEach(function (label) {
+      obj[label] = false;
+    });
+    return obj;
+  }
+
+  function rolloverChecklistIfNeeded() {
+    var state = loadJSON('feelgood_checklist_today', null);
+    var today = todayISO();
+    if (!state || typeof state !== 'object' || !state.date) {
+      saveJSON('feelgood_checklist_today', { date: today, items: emptyChecklistItems() });
+      return;
+    }
+    if (state.date !== today) {
+      var history = loadJSON('feelgood_checklist_history', []);
+      history.push({ date: state.date, items: state.items || emptyChecklistItems() });
+      saveJSON('feelgood_checklist_history', history);
+      saveJSON('feelgood_checklist_today', { date: today, items: emptyChecklistItems() });
+    }
+  }
+
+  function renderChecklistToday() {
+    document.getElementById('checklist-today-date').textContent = formatDutchDateFull(new Date());
+    var state = loadJSON('feelgood_checklist_today', { date: todayISO(), items: emptyChecklistItems() });
+    var container = document.getElementById('checklist-items');
+    container.innerHTML = '';
+    CHECKLIST_LABELS.forEach(function (label) {
+      var row = document.createElement('label');
+      row.className = 'checklist-item';
+      var checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = !!state.items[label];
+      checkbox.addEventListener('change', function () {
+        var current = loadJSON('feelgood_checklist_today', { date: todayISO(), items: emptyChecklistItems() });
+        current.items[label] = checkbox.checked;
+        saveJSON('feelgood_checklist_today', current);
+      });
+      row.appendChild(checkbox);
+      row.appendChild(document.createTextNode(label));
+      container.appendChild(row);
+    });
+  }
+
+  function renderChecklistHistory() {
+    var history = loadJSON('feelgood_checklist_history', []);
+    var sorted = history.slice().sort(function (a, b) {
+      return a.date < b.date ? 1 : -1;
+    });
+    var limit = checklistHistoryExpanded ? sorted.length : 14;
+    var visible = sorted.slice(0, limit);
+    var container = document.getElementById('checklist-history');
+    container.innerHTML = '';
+    if (!visible.length) {
+      container.innerHTML = '<div class="empty-hint">Nog geen eerdere dagen.</div>';
+    } else {
+      visible.forEach(function (day) {
+        var items = day.items || {};
+        var done = CHECKLIST_LABELS.filter(function (label) {
+          return items[label];
+        }).length;
+        var row = document.createElement('div');
+        row.className = 'history-day';
+        row.innerHTML =
+          '<span>' + escapeHtml(day.date) + '</span>' +
+          '<span class="day-score">' + done + ' / ' + CHECKLIST_LABELS.length + '</span>';
+        container.appendChild(row);
+      });
+    }
+    var moreBtn = document.getElementById('checklist-more-btn');
+    if (sorted.length > 14) {
+      moreBtn.classList.remove('hidden');
+      moreBtn.textContent = checklistHistoryExpanded ? 'toon minder' : 'toon meer';
+    } else {
+      moreBtn.classList.add('hidden');
+    }
+  }
+
+  document.getElementById('checklist-more-btn').addEventListener('click', function () {
+    checklistHistoryExpanded = !checklistHistoryExpanded;
+    renderChecklistHistory();
+  });
+
+  function initChecklist() {
+    rolloverChecklistIfNeeded();
+    renderChecklistToday();
+    renderChecklistHistory();
+  }
+
+  // ---------- Sectie 3: Dankbaarheidsdagboekje ----------
+  function renderGratitudeHistory() {
+    var entries = loadJSON('feelgood_gratitude', []);
+    var container = document.getElementById('gratitude-history');
+    container.innerHTML = '';
+    if (!entries.length) {
+      container.innerHTML = '<div class="empty-hint">Nog geen dankbare momenten opgeslagen.</div>';
+      return;
+    }
+    entries.slice().reverse().forEach(function (entry) {
+      var card = document.createElement('div');
+      card.className = 'entry-card';
+      card.innerHTML =
+        '<div class="entry-date">' + escapeHtml(entry.date) + '</div>' +
+        '<div class="entry-text">' + escapeHtml(entry.text) + '</div>';
+      container.appendChild(card);
+    });
+  }
+
+  document.getElementById('gratitude-save-btn').addEventListener('click', function () {
+    var textarea = document.getElementById('gratitude-text');
+    var text = textarea.value.trim();
+    if (!text) {
+      alert('Schrijf eerst iets op.');
+      return;
+    }
+    var now = new Date();
+    var entries = loadJSON('feelgood_gratitude', []);
+    entries.push({
+      date: formatDutchDateFull(now),
+      iso: now.toISOString(),
+      text: text
+    });
+    saveJSON('feelgood_gratitude', entries);
+    textarea.value = '';
+    renderGratitudeHistory();
+  });
+
+  renderGratitudeHistory();
+
+  // ---------- Sectie 4: Bewust keuzes maken ----------
+  var CHOICE_QUESTIONS = [
+    { key: 'overweeg', label: 'Welke keuze overweeg ik?' },
+    { key: 'goed', label: 'Wat voelt goed aan deze keuze?' },
+    { key: 'twijfels', label: 'Wat zijn mijn twijfels?' },
+    { key: 'hart', label: 'Wat heeft mijn hart nodig?' }
+  ];
+
+  function renderChoicesHistory() {
+    var entries = loadJSON('feelgood_choices', []);
+    var container = document.getElementById('choices-history');
+    container.innerHTML = '';
+    if (!entries.length) {
+      container.innerHTML = '<div class="empty-hint">Nog geen reflecties opgeslagen.</div>';
+      return;
+    }
+    entries.slice().reverse().forEach(function (entry) {
+      var card = document.createElement('div');
+      card.className = 'entry-card';
+      var html = '<div class="entry-date">' + escapeHtml(entry.date) + '</div>';
+      CHOICE_QUESTIONS.forEach(function (q) {
+        html +=
+          '<div class="qa-block">' +
+          '<div class="qa-question">' + escapeHtml(q.label) + '</div>' +
+          '<div class="qa-answer">' + escapeHtml(entry[q.key] || '') + '</div>' +
+          '</div>';
+      });
+      card.innerHTML = html;
+      container.appendChild(card);
+    });
+  }
+
+  document.getElementById('choice-save-btn').addEventListener('click', function () {
+    var q1 = document.getElementById('choice-q1');
+    var q2 = document.getElementById('choice-q2');
+    var q3 = document.getElementById('choice-q3');
+    var q4 = document.getElementById('choice-q4');
+    var allEmpty = !q1.value.trim() && !q2.value.trim() && !q3.value.trim() && !q4.value.trim();
+    if (allEmpty) {
+      alert('Vul minstens één veld in.');
+      return;
+    }
+    var now = new Date();
+    var entries = loadJSON('feelgood_choices', []);
+    entries.push({
+      date: formatDutchDateTime(now),
+      overweeg: q1.value.trim(),
+      goed: q2.value.trim(),
+      twijfels: q3.value.trim(),
+      hart: q4.value.trim()
+    });
+    saveJSON('feelgood_choices', entries);
+    q1.value = '';
+    q2.value = '';
+    q3.value = '';
+    q4.value = '';
+    renderChoicesHistory();
+  });
+
+  renderChoicesHistory();
+
+  // ---------- Sectie 5: Yogaoefeningen ----------
+  var YOGA_EXERCISES = [
+    {
+      name: 'Berghouding (Tadasana)',
+      emoji: '🧍',
+      tagline: 'Een stevige, aardende sta-houding',
+      description: 'Sta rechtop met je voeten op heupbreedte en verdeel je gewicht gelijk over beide voeten. Trek je schouders zacht naar achteren en omlaag, en laat je armen langs je lichaam hangen. Deze houding leert je bewust stilstaan en voelen hoe je voeten de grond raken.',
+      duration: 'Hou 30-60 seconden aan, met rustige ademhaling'
+    },
+    {
+      name: 'Kindhouding (Balasana)',
+      emoji: '🧎',
+      tagline: 'Een rustgevende rusthouding',
+      description: 'Ga op je knieën zitten, buig voorover en leg je voorhoofd op de mat met je armen ontspannen voor je uit of langs je lichaam. Deze houding kalmeert het zenuwstelsel en rekt zachtjes je onderrug, heupen en bovenbenen. Ideaal als rustpunt tussen andere oefeningen.',
+      duration: 'Blijf 1-3 minuten liggen, ademhaling volgen'
+    },
+    {
+      name: 'Neerwaartse hond (Adho Mukha Svanasana)',
+      emoji: '🐕',
+      tagline: 'Een krachtige omgekeerde V-vorm',
+      description: 'Vanuit handen en knieën duw je je zitvlak omhoog en achteruit, zodat je lichaam een omgekeerde V vormt. Houd je handen stevig op de mat en je hakken richting de grond. Deze oefening versterkt armen en benen en rekt tegelijk je hele rug en hamstrings.',
+      duration: 'Hou 30-45 seconden aan, 2-3 keer herhalen'
+    },
+    {
+      name: 'Kat-koe stretch',
+      emoji: '🐈',
+      tagline: 'Vloeiende mobiliteit voor je rug',
+      description: 'Op handen en knieën wissel je af tussen het ronden van je rug (kat, kin naar de borst) en het hollen van je rug (koe, borst en staartbeen omhoog). Beweeg mee met je ademhaling: adem in bij koe, adem uit bij kat. Zo maak je je wervelkolom soepel en los je spanning in je rug.',
+      duration: '8-10 rustige herhalingen'
+    },
+    {
+      name: 'Zittende voorwaartse buiging',
+      emoji: '🙆',
+      tagline: 'Een diepe rek voor rug en benen',
+      description: 'Zit met gestrekte benen voor je en buig vanuit je heupen voorover, met een lange rug, richting je voeten. Laat je handen rusten op je schenen, enkels of voeten, afhankelijk van je lenigheid. Deze houding rekt je hamstrings en onderrug en werkt kalmerend op geest en lichaam.',
+      duration: 'Hou 45-60 seconden aan'
+    },
+    {
+      name: 'Cobra (Bhujangasana)',
+      emoji: '🐍',
+      tagline: 'Een zachte, openende rugbuiging',
+      description: 'Lig op je buik en plaats je handen onder je schouders. Duw je borst langzaam omhoog terwijl je je ellebogen licht gebogen houdt en je schouders laag en ontspannen blijven. Deze houding versterkt je rug en opent je borstkas, wat helpt bij een betere ademhaling en houding.',
+      duration: 'Hou 15-30 seconden aan, 2-3 keer herhalen'
+    },
+    {
+      name: 'Vlinder (Baddha Konasana)',
+      emoji: '🦋',
+      tagline: 'Opent de heupen op een zachte manier',
+      description: 'Zit met je voetzolen tegen elkaar en laat je knieën naar de zijkanten zakken, als vleugels van een vlinder. Houd je rug lang en laat je knieën eventueel zachtjes op en neer bewegen, of blijf rustig zitten. Deze houding opent de heupen en binnenkant van de dijbenen en werkt ontspannend.',
+      duration: 'Blijf 1-2 minuten zitten'
+    },
+    {
+      name: 'Liggende twist',
+      emoji: '🌀',
+      tagline: 'Een zachte draai om je rug te ontspannen',
+      description: 'Lig op je rug, trek één knie op naar je borst en laat deze vervolgens over je lichaam naar de andere kant zakken, terwijl je schouders op de mat blijven. Kijk eventueel naar de tegenovergestelde kant van je knie. Deze draai ontspant je rug en masseert zachtjes je organen.',
+      duration: 'Hou 30-45 seconden per zijde aan'
+    },
+    {
+      name: 'Brug (Setu Bandhasana)',
+      emoji: '🌉',
+      tagline: 'Versterkt rug, billen en benen',
+      description: 'Lig op je rug met je voeten op heupbreedte en je knieën gebogen. Duw door je voeten om je bekken en onderrug van de mat te tillen, terwijl je armen en schouders stevig op de grond blijven. Deze houding versterkt de billen en onderrug en opent zachtjes de borstkas.',
+      duration: 'Hou 20-30 seconden aan, 2-3 keer herhalen'
+    },
+    {
+      name: 'Savasana',
+      emoji: '😴',
+      tagline: 'De eindrelaxatie, volledig ontspannen',
+      description: 'Lig op je rug met je armen en benen losjes naast je lichaam, handpalmen omhoog. Sluit je ogen en laat elk deel van je lichaam helemaal los, terwijl je gewoon natuurlijk blijft ademen. Deze afsluitende houding geeft lichaam en geest de tijd om alles wat je gedaan hebt te laten landen.',
+      duration: '5 minuten, of zo lang als prettig voelt'
+    }
+  ];
+
+  function renderYogaList() {
+    var container = document.getElementById('yoga-list');
+    container.innerHTML = '';
+    YOGA_EXERCISES.forEach(function (exercise, index) {
+      var card = document.createElement('div');
+      card.className = 'yoga-card';
+      card.innerHTML =
+        '<div class="yoga-card-head">' +
+        '<span class="emoji">' + exercise.emoji + '</span>' +
+        '<span><span class="name">' + escapeHtml(exercise.name) + '</span><br>' +
+        '<span class="tagline">' + escapeHtml(exercise.tagline) + '</span></span>' +
+        '</div>' +
+        '<div class="yoga-detail hidden" id="yoga-detail-' + index + '">' +
+        '<div>' + escapeHtml(exercise.description) + '</div>' +
+        '<span class="yoga-duration">⏱ ' + escapeHtml(exercise.duration) + '</span>' +
+        '</div>';
+      card.addEventListener('click', function () {
+        document.getElementById('yoga-detail-' + index).classList.toggle('hidden');
+      });
+      container.appendChild(card);
+    });
+  }
+
+  renderYogaList();
+</script>
+</body>
+</html>
